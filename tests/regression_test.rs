@@ -181,3 +181,21 @@ fn test_conditional_optimization_safe() {
     let reparse = minifier.minify_js(&result.code);
     assert!(reparse.is_ok());
 }
+
+/// Regression test for RUSTSEC-2026-0650.
+/// serde_json before 1.0.157 lets nested `$serde_json::private::RawValue`
+/// strings bypass the 128-level recursion limit, so parsing a `Value` from
+/// untrusted input overflowed the stack.
+#[test]
+fn test_json_nested_raw_value_does_not_overflow_stack() {
+    let mut nested = String::from("1");
+    for _ in 0..400 {
+        let text = format!("{}{}{}", "[".repeat(120), nested, "]".repeat(120))
+            .replace('\\', "\\u005c")
+            .replace('"', "\\u0022");
+        nested = format!(r#"{{"$serde_json::private::RawValue":"{text}"}}"#);
+    }
+
+    let minifier = Minifier::new(MinifyOptions::default());
+    assert!(minifier.minify_json(&nested).is_err());
+}
