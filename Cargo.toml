@@ -18,6 +18,7 @@ include = [
     "/README.md",
     "/CHANGELOG.md",
     "/ARCHITECTURE.md",
+    "/LICENSE",
     "/Cargo.lock",
 ]
 
