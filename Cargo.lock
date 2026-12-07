@@ -1787,7 +1787,6 @@ dependencies = [
 name = "mni"
 version = "0.2.0"
 dependencies = [
- "ahash 0.8.16",
  "anyhow",
  "clap",
  "criterion",
@@ -1795,7 +1794,6 @@ dependencies = [
  "lightningcss",
  "minify-html",
  "notify",
- "once_cell",
  "oxvg_ast",
  "oxvg_optimiser",
  "parcel_sourcemap",
