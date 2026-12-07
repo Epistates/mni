@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-07
+
+### Security
+
+- Fixed [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+  by updating `serde_json` 1.0.145 -> 1.0.157. Before 1.0.157, nested
+  `"$serde_json::private::RawValue"` strings bypassed `serde_json`'s 128-level
+  depth limit, so a crafted JSON input could crash mni, and any program that
+  calls its JSON minifier, with a stack overflow. 0.2.1 returns an
+  "Invalid JSON" error for such input instead. Affected: mni 0.2.0 installed
+  before 2026-12-07 and any `cargo install --locked` of 0.2.0, which uses the
+  vulnerable locked version. There are no 0.2.0 GitHub release binaries.
+  Upgrade with `cargo install mni --locked --force`.
+
+### Dependencies
+
+- `serde_json` 1.0.145 -> 1.0.157. This adds `zmij` 1.0.23, which replaces
+  `ryu` as `serde_json`'s float formatter.
+
 ## [0.2.0] - 2026-04-15
 
 ### Added
