@@ -1785,7 +1785,7 @@ dependencies = [
 
 [[package]]
 name = "mni"
-version = "0.2.0"
+version = "0.2.2"
 dependencies = [
  "ahash 0.8.16",
  "anyhow",

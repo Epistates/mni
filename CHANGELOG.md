@@ -5,6 +5,75 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-07
+
+### Fixed
+
+- mni builds again without its lockfile. `cargo add mni`, and
+  `cargo install mni` without `--locked`, failed to compile 0.2.0 and 0.2.1:
+  `lightningcss` 1.0.0-alpha.63 doesn't build against the current
+  `cssparser` and selectors releases. `lightningcss` moves to alpha.72,
+  together with the `oxvg` crates at 0.0.10, which require it.
+
+### Changed
+
+- `minify-html` 0.16 -> 0.18. Inline `<script>` content is now minified with
+  oxc, so its output can differ.
+- `swc_core` 63 -> 86.
+- Removed the unused `sourcemap` dependency.
+
+### Security
+
+Updates the locked dependencies that have RustSec advisories. Upgrade with
+`cargo install mni --locked --force`.
+
+- `bytes` 1.10.1 -> 1.12.2:
+  [RUSTSEC-2026-0007](https://rustsec.org/advisories/RUSTSEC-2026-0007.html),
+  integer overflow in `BytesMut::reserve`.
+- `crossbeam-epoch` 0.9.18 -> 0.9.21:
+  [RUSTSEC-2026-0204](https://rustsec.org/advisories/RUSTSEC-2026-0204.html),
+  invalid pointer dereference in the `fmt::Pointer` impls.
+- `rkyv` 0.7.45 -> 0.7.46:
+  [RUSTSEC-2026-0001](https://rustsec.org/advisories/RUSTSEC-2026-0001.html),
+  undefined behavior in the `Arc`/`Rc` impls on out-of-memory.
+- `url` 2.5.7 -> 2.5.9 (with `form_urlencoded` 1.2.3):
+  [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html),
+  stack overflow in `Url::origin()` on nested `blob:` URLs.
+- `anyhow` 1.0.100 -> 1.0.105:
+  [RUSTSEC-2026-0190](https://rustsec.org/advisories/RUSTSEC-2026-0190.html),
+  unsoundness in `Error::downcast_mut()`.
+- `rand` 0.8.5 -> 0.8.8:
+  [RUSTSEC-2026-0097](https://rustsec.org/advisories/RUSTSEC-2026-0097.html),
+  unsound with a custom logger.
+- `rustix` 1.1.3 -> 1.1.6 (with `linux-raw-sys` 0.12.1):
+  [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486.html),
+  xattr functions mark unwritten bytes as initialized.
+- `pin-project-lite` 0.2.16 -> 0.2.19. 0.2.16 was yanked, so
+  `cargo install --locked` warned about it.
+
+[RUSTSEC-2026-0235](https://rustsec.org/advisories/RUSTSEC-2026-0235.html)
+(`rkyv` archive validation) is fixed only in `rkyv` 0.8.17, which mni's
+dependencies don't support yet.
+
+## [0.2.1] - 2026-12-07
+
+### Security
+
+- Fixed [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+  by updating `serde_json` 1.0.145 -> 1.0.157. Before 1.0.157, nested
+  `"$serde_json::private::RawValue"` strings bypassed `serde_json`'s 128-level
+  depth limit, so a crafted JSON input could crash mni, and any program that
+  calls its JSON minifier, with a stack overflow. 0.2.1 returns an
+  "Invalid JSON" error for such input instead. Affected: mni 0.2.0 installed
+  before 2026-12-07 and any `cargo install --locked` of 0.2.0, which uses the
+  vulnerable locked version. There are no 0.2.0 GitHub release binaries.
+  Upgrade with `cargo install mni --locked --force`.
+
+### Dependencies
+
+- `serde_json` 1.0.145 -> 1.0.157. This adds `zmij` 1.0.23, which replaces
+  `ryu` as `serde_json`'s float formatter.
+
 ## [0.2.0] - 2026-04-15
 
 ### Added
