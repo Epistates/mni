@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-07
+
+### Security
+
+Updates the locked dependencies that have RustSec advisories, so
+`cargo install mni --locked` no longer builds them. Upgrade with
+`cargo install mni --locked --force`.
+
+- `bytes` 1.10.1 -> 1.12.2:
+  [RUSTSEC-2026-0007](https://rustsec.org/advisories/RUSTSEC-2026-0007.html),
+  integer overflow in `BytesMut::reserve`.
+- `crossbeam-epoch` 0.9.18 -> 0.9.21:
+  [RUSTSEC-2026-0204](https://rustsec.org/advisories/RUSTSEC-2026-0204.html),
+  invalid pointer dereference in the `fmt::Pointer` impls.
+- `rkyv` 0.7.45 -> 0.7.46:
+  [RUSTSEC-2026-0001](https://rustsec.org/advisories/RUSTSEC-2026-0001.html),
+  undefined behavior in the `Arc`/`Rc` impls on out-of-memory.
+- `url` 2.5.7 -> 2.5.9 (with `form_urlencoded` 1.2.3):
+  [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html),
+  stack overflow in `Url::origin()` on nested `blob:` URLs.
+- `anyhow` 1.0.100 -> 1.0.105:
+  [RUSTSEC-2026-0190](https://rustsec.org/advisories/RUSTSEC-2026-0190.html),
+  unsoundness in `Error::downcast_mut()`.
+- `rand` 0.8.5 -> 0.8.8:
+  [RUSTSEC-2026-0097](https://rustsec.org/advisories/RUSTSEC-2026-0097.html),
+  unsound with a custom logger.
+- `rustix` 1.1.3 -> 1.1.6 (with `linux-raw-sys` 0.12.1):
+  [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486.html),
+  xattr functions mark unwritten bytes as initialized.
+- `pin-project-lite` 0.2.16 -> 0.2.19. 0.2.16 was yanked, so
+  `cargo install --locked` warned about it.
+
+[RUSTSEC-2026-0235](https://rustsec.org/advisories/RUSTSEC-2026-0235.html)
+(`rkyv` archive validation) is fixed only in `rkyv` 0.8.17, which mni's
+dependencies don't support yet.
+
 ## [0.2.1] - 2026-12-07
 
 ### Security
