@@ -8,6 +8,18 @@ description = "A world-class minifier for JavaScript, CSS, JSON, HTML, and SVG w
 repository = "https://github.com/epistates/mni"
 keywords = ["minifier", "minify", "javascript", "css", "optimizer"]
 categories = ["development-tools", "parser-implementations"]
+# Only these files go into the published crate, so nothing else in the
+# working directory can.
+include = [
+    "/src/**/*.rs",
+    "/tests/**/*.rs",
+    "/benches/**/*.rs",
+    "/examples/*",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/ARCHITECTURE.md",
+    "/Cargo.lock",
+]
 
 [lib]
 name = "mni"
