@@ -19,7 +19,7 @@ path = "src/main.rs"
 
 [dependencies]
 # JavaScript minification - Production-ready, powers Next.js/Deno/Vercel
-swc_core = { version = "63.1", features = [
+swc_core = { version = "86.0", features = [
     "ecma_ast",
     "ecma_minifier",
     "ecma_parser",
