@@ -1,5 +1,6 @@
-use criterion::{Criterion, black_box, criterion_group, criterion_main};
+use criterion::{Criterion, criterion_group, criterion_main};
 use mni::{Minifier, MinifyOptions};
+use std::hint::black_box;
 
 fn bench_minify_js(c: &mut Criterion) {
     let code = r#"
