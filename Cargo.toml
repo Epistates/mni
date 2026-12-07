@@ -31,10 +31,10 @@ swc_core = { version = "63.1", features = [
 ] }
 
 # CSS minification - 100x faster than cssnano, powers Parcel.
-# Pinned to alpha.63 for compatibility with oxvg_ast 0.0.5 (which requires the
-# `grid` feature that was removed in later alphas). Bump in lockstep when oxvg
-# upgrades.
-lightningcss = { version = "=1.0.0-alpha.63", features = ["visitor", "sourcemap"] }
+# Pinned to the alpha that the oxvg crates below require (oxvg 0.0.10 needs
+# ^1.0.0-alpha.72). Alphas break their API, so bump the two in lockstep: move
+# this pin only together with an oxvg release that requires the new alpha.
+lightningcss = { version = "=1.0.0-alpha.72", features = ["visitor", "sourcemap"] }
 
 # Source map builder used by LightningCSS - re-exposed so we can serialize to JSON
 parcel_sourcemap = "2.1"
@@ -43,8 +43,8 @@ parcel_sourcemap = "2.1"
 minify-html = "0.16"
 
 # SVG minification (SVGO port with a correctness-first preset)
-oxvg_optimiser = "0.0.5"
-oxvg_ast = { version = "0.0.5", features = ["roxmltree"] }
+oxvg_optimiser = "0.0.10"
+oxvg_ast = { version = "0.0.10", features = ["roxmltree"] }
 
 # File system watcher (for --watch)
 notify = "8.2"
