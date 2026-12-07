@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   oxc, so its output can differ.
 - `swc_core` 63 -> 86.
 - Removed the unused `sourcemap` dependency.
+- The published crate lists its files explicitly (sources, tests, benchmarks,
+  examples and docs), so other files in the working directory, such as
+  editor or tool metadata, can't be packaged.
 
 ### Security
 
